@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Auto Journal Kit · Dotcom Trading Club</title>
+<meta name="description" content="A trade journal that fills itself in from your Robinhood account. Set up in 10 minutes with Claude. One-time $27.">
+<meta property="og:title" content="The Auto Journal Kit">
+<meta property="og:description" content="Never type a trade again. Your journal fills itself in from Robinhood. One-time $27.">
+<meta property="og:image" content="https://dotcomtrading.netlify.app/october-3-replay-thumbnail.jpg">
+<meta name="theme-color" content="#0b1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGSJG1DVXZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RGSJG1DVXZ');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#df2179;--hot:#f61c68;--navy:#0b1c50;--ink:#172033;--muted:#5a6378;--line:#e4e8f2;--green:#0f8a4b}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.55;
+  background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(160deg,#d9ecff 0%,#f9d7e6 55%,#cfe8f7 100%);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+.card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 6px 22px rgba(11,28,80,.1);margin-bottom:16px}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe36b;color:var(--navy);padding:4px 10px;border-radius:999px}
+h1{font-family:'Unbounded',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin:10px 0 10px}
+h1 span{color:var(--pink)}
+h2{font-family:'Unbounded',sans-serif;font-size:17px;color:var(--navy);margin-bottom:10px}
+p{margin-bottom:10px}
+.lead{font-size:17px;color:var(--muted)}
+.cta{display:block;width:100%;text-align:center;padding:16px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #a10f47;border:0;cursor:pointer}
+.cta.navy{background:var(--navy);box-shadow:0 4px 0 #050d28}
+.price{text-align:center;font-weight:800;color:var(--navy);margin:12px 0 4px;font-size:16px}
+.small{font-size:13px;color:var(--muted);text-align:center}
+ul.check{list-style:none;margin:6px 0 4px}
+ul.check li{padding:6px 0 6px 28px;position:relative;font-weight:600}
+ul.check li::before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:800}
+ol.steps{counter-reset:s;list-style:none}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 42px;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.safe{border:2px solid var(--pink);background:#fff7fb}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:800;color:var(--navy);cursor:pointer}
+details p{margin-top:6px;color:var(--ink)}
+code{background:#f1f3f8;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-all}
+textarea{width:100%;min-height:220px;border:2px solid var(--line);border-radius:12px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#f8f9fc;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row .cta{flex:1;min-width:200px}
+.copied{font-weight:800;color:var(--green);text-align:center;margin-top:8px;min-height:1em}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card">
+    <span class="badge">New · One-time $27</span>
+    <h1>Never type a trade <span>again.</span></h1>
+    <p class="lead">The Auto Journal Kit sets up a trade journal that fills itself in from your Robinhood account, using Claude. Every trade, your stop streak and your daily limits, without lifting a finger.</p>
+    <a class="cta" id="buy" href="#" data-track="kit_buy">Get the kit for $27 →</a>
+    <p class="price">One-time payment. Yours to keep.</p>
+    <p class="small">Instant access to the guide and the prompt right after checkout.</p>
+  </section>
+
+  <section class="card">
+    <h2>What your journal shows you</h2>
+    <ul class="check">
+      <li>Every closed trade, pulled in from Robinhood automatically</li>
+      <li>"Stop set on time?" Yes / No on each trade, with your streak</li>
+      <li>Today's limits: trades taken, P&amp;L vs your loss limit, losses in a row</li>
+      <li>Which trade of the day costs you the most</li>
+      <li>A calendar of your green and red days</li>
+      <li>Morning check-ins and a weekly review, in plain English</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Connect Robinhood to Claude.</b> About 5 minutes, following the step-by-step guide.</li>
+      <li><b>Paste the prompt.</b> Answer 3 questions about your start date and your rules.</li>
+      <li><b>Your journal builds itself.</b> Open it anytime, on your computer or phone.</li>
+    </ol>
+  </section>
+
+  <section class="card safe">
+    <h2>🔒 Built to be read-only</h2>
+    <p>Robinhood lets Claude read your accounts and only allows trades in a separate "Agentic" account. The journal never needs money there. Keep it empty, and nothing can be traded.</p>
+    <p>The prompt tells Claude to never place, change or cancel orders, and never to give signals or predictions. Your login happens on Robinhood's own page, never in the chat.</p>
+  </section>
+
+  <section class="card">
+    <h2>What you need</h2>
+    <ul class="check">
+      <li>A Claude account (the free plan works)</li>
+      <li>A Robinhood individual investing account</li>
+      <li>A computer for the 10-minute setup</li>
+    </ul>
+    <p class="small" style="text-align:left;margin-top:8px">Robinhood asks you to open a separate "Agentic" account to connect. It's free, you can leave it empty, and your journal reads your trades from your main account.</p>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    <details><summary>Do I need to know how to code?</summary><p>No. You copy and paste one prompt. The guide shows every click.</p></details>
+    <details><summary>Can it place trades?</summary><p>The journal only reads. Trades on Robinhood's agent connection are limited to a separate Agentic account. Leave it empty, and deny any permission request that mentions orders.</p></details>
+    <details><summary>Does Gabrielle see my trades?</summary><p>No. Everything happens in your own Claude account, connected to your own Robinhood. Nothing comes to us.</p></details>
+    <details><summary>I don't use Robinhood.</summary><p>Grab the <a href="/journal">free Stop Loss Journal</a> instead. You log trades yourself, and it takes under a minute each.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. It's a journal for your own habits. No signals, no predictions.</p></details>
+  </section>
+
+  <section class="card">
+    <a class="cta" href="#" data-buy="1" data-track="kit_buy_bottom">Get the kit for $27 →</a>
+    <p class="small" style="margin-top:10px">Prefer to type your trades? <a href="/journal">Use the free journal</a>.</p>
+  </section>
+
+  <footer>
+    <p>Education only, not financial advice. Trading involves risk and results vary. Dotcom Trading Club isn't affiliated with Robinhood or Anthropic. You're responsible for any account you connect and anything you approve.</p>
+    <p>© Dotcom Trading Club · <a href="/links">More from Gabrielle</a> · <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a></p>
+  </footer>
+</div>
+<script>
+// Stripe Payment Link for the Auto Journal Kit
+const KIT_CHECKOUT_URL = 'https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209';
+document.querySelectorAll('#buy,[data-buy]').forEach(function(a){
+  a.href = KIT_CHECKOUT_URL;
+  a.addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event', a.dataset.track || 'kit_buy'); });
+});
+</script>
+</body>
+</html>

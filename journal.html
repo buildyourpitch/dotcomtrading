@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stop Loss Journal · Dotcom Trading Club</title>
+<meta name="description" content="A trade journal built around one habit: setting your stop on time. Track every trade, your stop streak, your daily limits and which trade of the day costs you. Free.">
+<meta property="og:title" content="The Stop Loss Journal">
+<meta property="og:description" content="Track every trade, your stop streak and your daily limits. Free from Dotcom Trading Club.">
+<meta property="og:image" content="https://dotcomtrading.netlify.app/october-3-replay-thumbnail.jpg">
+<meta name="theme-color" content="#0b1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGSJG1DVXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RGSJG1DVXZ');
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#df2179;--hot:#f61c68;--navy:#0b1c50;--ink:#172033;--muted:#5a6378;--line:#e4e8f2;--green:#0f8a4b;--red:#d12c4a;--amber:#b86e00;--card:#fff}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(160deg,#d9ecff 0%,#f9d7e6 55%,#cfe8f7 100%)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{font-family:'Unbounded',sans-serif;font-weight:800;font-size:19px;color:var(--navy)}
+.brand span{color:var(--pink)}
+.brand small{display:block;font-family:'Figtree',sans-serif;font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:0}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(11,28,80,.1)}
+.btn:hover{outline:2px solid var(--pink)}
+.btn.primary{background:var(--hot);color:#fff;box-shadow:0 3px 0 #a10f47}
+.btn.ghost{background:transparent;box-shadow:none;text-decoration:underline;padding:6px 4px;color:var(--muted)}
+.btn.small{padding:6px 10px;font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(11,28,80,.08);margin-bottom:14px}
+.card h2{font-family:'Unbounded',sans-serif;font-size:15px;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 .hint{font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted)}
+.grid{display:grid;gap:12px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stat{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(11,28,80,.08)}
+.stat .l{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-top:4px}
+.stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pos{color:var(--green)!important}.neg{color:var(--red)!important}
+.range{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;background:rgba(255,255,255,.7);cursor:pointer;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff}
+/* today */
+.today{background:linear-gradient(135deg,#0b1c50 0%,#174c9c 70%,#6b2d86 130%);color:#fff}
+.today h2{color:#fff}
+.today .hint{color:#cdd8f5!important}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rule{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px}
+.rule .l{font-size:12px;font-weight:700;color:#cdd8f5;text-transform:uppercase;letter-spacing:.04em}
+.rule .v{font-size:20px;font-weight:800;margin-top:2px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffe36b;border-radius:9px}
+.bar i.over{background:#ff6b8a}
+.alert{margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14.5px;background:#ffe36b;color:var(--navy)}
+.alert.stop{background:#ff6b8a;color:#fff}
+.alert:empty{display:none}
+/* form */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.f label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--pink)}
+.f.wide{grid-column:1/-1}
+.yn{display:flex;gap:6px}
+.yn button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-weight:800;cursor:pointer}
+.yn button.on.y{background:#ddf7e8;border-color:var(--green);color:var(--green)}
+.yn button.on.n{background:#ffe3e9;border-color:var(--red);color:var(--red)}
+.form-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.err{color:var(--red);font-weight:700;font-size:13.5px}
+/* streak */
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dot{width:16px;height:16px;border-radius:50%;background:#e4e8f2}
+.dot.y{background:var(--green)}.dot.n{background:var(--red)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+/* trade-of-day */
+.tod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tod div{border-radius:12px;padding:10px;background:#f5f7fc;text-align:center}
+.tod b{display:block;font-size:12.5px;color:var(--muted)}
+.tod strong{display:block;font-size:17px;margin-top:3px}
+.tod small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.insight{margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.insight:empty{display:none}
+/* calendar */
+.cal-head{display:flex;align-items:center;gap:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
+.day{min-width:0;overflow:hidden;min-height:58px;border-radius:9px;background:#f5f7fc;padding:5px;font-size:11.5px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent;cursor:default}
+.day.out{background:transparent}
+.day.has{cursor:pointer}
+.day.today-c{border-color:var(--navy)}
+.day .n{font-weight:700;color:var(--muted)}
+.day .p{font-weight:800;font-size:12.5px}
+.day.win{background:#ddf7e8}.day.loss{background:#ffe3e9}
+.day .t{color:var(--muted)}
+.day .late{color:var(--red);font-weight:800}
+/* table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{white-space:nowrap;display:inline-block;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.tag.y{background:#ddf7e8;color:var(--green)}.tag.n{background:#ffe3e9;color:var(--red)}
+.note{color:var(--muted);font-size:13px;max-width:280px}
+.empty{color:var(--muted);font-size:14.5px;padding:10px 0}
+.row-actions{white-space:nowrap}
+/* gate */
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(160deg,#d9ecff 0%,#f9d7e6 55%,#cfe8f7 100%);overflow:auto}
+.gate[hidden]{display:none}
+.gate-card{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 14px 40px rgba(11,28,80,.18);text-align:center}
+.gate-card h1{font-family:'Unbounded',sans-serif;font-size:24px;color:var(--navy);line-height:1.2;margin:8px 0 8px}
+.gate-card h1 span{color:var(--pink)}
+.gate-card p{font-size:15px;line-height:1.55;color:var(--muted)}
+.gate-card ul{text-align:left;margin:14px 0 18px;padding:0;list-style:none}
+.gate-card li{padding:6px 0 6px 28px;position:relative;font-weight:600;font-size:15px}
+.gate-card li::before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:800}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe36b;color:var(--navy);padding:4px 10px;border-radius:999px}
+.cta{display:block;width:100%;padding:15px 16px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 #a10f47;border:0;cursor:pointer}
+.join-input{width:100%;border:2px solid var(--line);border-radius:10px;padding:13px 12px;margin-bottom:10px;font-size:16px}
+.join-input:focus{outline:none;border-color:var(--pink)}
+.msg{margin-top:10px;font-size:14px;font-weight:700;color:var(--navy);min-height:1em}
+.fine{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5}
+dialog{border:0;border-radius:16px;padding:20px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 50px rgba(11,28,80,.3)}
+dialog::backdrop{background:rgba(11,28,80,.45)}
+dialog h3{font-family:'Unbounded',sans-serif;font-size:16px;color:var(--navy);margin-bottom:12px}
+.upsell{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.45;border:2px dashed var(--pink);background:#fff7fb}
+.upsell b{color:var(--navy)}
+.upsell u{color:var(--pink);font-weight:800}
+.up-emoji{font-size:26px}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:22px;line-height:1.6}
+footer a{color:var(--muted)}
+@media(max-width:560px){.tod{grid-template-columns:repeat(2,1fr)}.day{min-height:48px;padding:3px}.day .t{display:none}.day .p{font-size:10.5px}.note{max-width:140px}}
+</style>
+</head>
+<body>
+
+<!-- ============ EMAIL GATE (free) ============ -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <span class="badge">Free</span>
+    <h1>The <span>Stop Loss</span> Journal</h1>
+    <p>A trade journal built around the one habit that protects your account: setting your stop on time.</p>
+    <ul>
+      <li>Log a trade in under a minute</li>
+      <li>"Stop set on time?" on every trade, with your streak</li>
+      <li>Daily limits that tell you when you're done for the day</li>
+      <li>See which trade of the day costs you the most</li>
+      <li>Calendar of your days, wins and losses</li>
+    </ul>
+    <form id="join-form">
+      <label for="join-email" style="position:absolute;left:-9999px">Your email</label>
+      <input id="join-email" class="join-input" type="email" autocomplete="email" placeholder="Your best email" required>
+      <button class="cta" type="submit" id="join-btn">Open my free journal →</button>
+    </form>
+    <p class="msg" id="join-msg" aria-live="polite"></p>
+    <p class="fine">You'll also get Gabrielle's trading emails. Unsubscribe anytime. Your trades are saved privately on this device, and nobody else can see them.</p>
+    <p class="fine">Education only, not financial advice. Trading involves risk and results vary.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <div class="brand">The <span>Stop Loss</span> Journal<small>by Dotcom Trading Club</small></div>
+    <div class="top-actions">
+      <button class="btn small" id="open-settings" type="button">⚙︎ My rules</button>
+      <button class="btn small" id="open-data" type="button">⬇︎ Backup</button>
+    </div>
+  </div>
+
+  <!-- Today -->
+  <section class="card today" id="today-card" aria-labelledby="today-h">
+    <h2 id="today-h">Today <span class="hint" id="today-date"></span></h2>
+    <div class="rules">
+      <div class="rule"><div class="l">Trades today</div><div class="v" id="r-trades">0 / 3</div><div class="bar"><i id="r-trades-bar" style="width:0"></i></div></div>
+      <div class="rule"><div class="l">Today's P&amp;L</div><div class="v" id="r-pnl">$0</div><div class="bar"><i id="r-pnl-bar" style="width:0"></i></div></div>
+      <div class="rule"><div class="l">Losses in a row</div><div class="v" id="r-streak">0 / 2</div><div class="bar"><i id="r-streak-bar" style="width:0"></i></div></div>
+      <div class="rule"><div class="l">Account</div><div class="v" id="r-bal">—</div><div class="s" id="r-bal-s" style="font-size:12px;color:#cdd8f5;margin-top:4px"></div></div>
+    </div>
+    <div class="alert" id="today-alert" role="status"></div>
+  </section>
+
+  <!-- Add trade -->
+  <section class="card" aria-labelledby="add-h">
+    <h2 id="add-h"><span id="form-title">Log a trade</span> <span class="hint">Takes under a minute</span></h2>
+    <form id="trade-form" novalidate>
+      <div class="form">
+        <div class="f"><label for="t-date">Date</label><input id="t-date" type="date" required></div>
+        <div class="f"><label for="t-sym">Ticker</label><input id="t-sym" type="text" placeholder="XSP" autocapitalize="characters" maxlength="12" required></div>
+        <div class="f"><label for="t-type">Type</label>
+          <select id="t-type"><option>Call</option><option>Put</option><option>Shares long</option><option>Shares short</option></select></div>
+        <div class="f"><label for="t-qty">Contracts / shares</label><input id="t-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="1"></div>
+        <div class="f"><label for="t-entry">Entry price</label><input id="t-entry" type="number" step="any" inputmode="decimal" placeholder="1.20"></div>
+        <div class="f"><label for="t-exit">Exit price</label><input id="t-exit" type="number" step="any" inputmode="decimal" placeholder="1.45"></div>
+        <div class="f"><label for="t-pnl">P&amp;L ($)</label><input id="t-pnl" type="number" step="any" inputmode="decimal" placeholder="+25 or -40" required></div>
+        <div class="f"><label>Stop set on time?</label>
+          <div class="yn" role="group" aria-label="Stop set on time?"><button type="button" class="y" data-stop="yes">Yes</button><button type="button" class="n" data-stop="no">No</button></div></div>
+        <div class="f wide"><label for="t-notes">Notes (setup, what you saw, how you felt)</label><textarea id="t-notes" rows="2" maxlength="600" placeholder="Waited for VWAP reclaim, stop under the zone…"></textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" type="submit" id="save-btn">Save trade</button>
+        <button class="btn ghost" type="button" id="cancel-edit" hidden>Cancel edit</button>
+        <span class="err" id="form-err" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <div class="range" role="group" aria-label="Date range" id="range">
+    <button class="chip on" data-range="month" type="button">This month</button>
+    <button class="chip" data-range="30" type="button">Last 30 days</button>
+    <button class="chip" data-range="start" type="button">Since my start date</button>
+    <button class="chip" data-range="all" type="button">All time</button>
+  </div>
+
+  <div class="grid stats" id="stats" style="margin-bottom:14px">
+    <div class="stat"><div class="l">Net P&amp;L</div><div class="v" id="s-net">$0</div><div class="s" id="s-net-s"></div></div>
+    <div class="stat"><div class="l">Win rate</div><div class="v" id="s-win">—</div><div class="s" id="s-win-s"></div></div>
+    <div class="stat"><div class="l">Avg win / loss</div><div class="v" id="s-avg">—</div><div class="s" id="s-avg-s"></div></div>
+    <div class="stat"><div class="l">Stops on time</div><div class="v" id="s-stop">—</div><div class="s" id="s-stop-s"></div></div>
+  </div>
+
+  <a class="card upsell" href="/auto-journal" data-track="kit_from_journal">
+    <span class="up-emoji" aria-hidden="true">⚡</span>
+    <span><b>Hate typing your trades?</b><br>The Auto Journal Kit makes a journal that fills itself in from your Robinhood account. <u>See how →</u></span>
+  </a>
+
+  <section class="card" aria-labelledby="streak-h">
+    <h2 id="streak-h">Stop streak <span class="hint" id="streak-hint"></span></h2>
+    <div class="dots" id="dots"></div>
+    <div class="legend"><span style="--c:var(--green)">Stop on time</span><span style="--c:var(--red)">Late or no stop</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="tod-h">
+    <h2 id="tod-h">Which trade of the day costs you? <span class="hint">P&amp;L by trade number</span></h2>
+    <div class="tod" id="tod"></div>
+    <p class="insight" id="tod-insight"></p>
+  </section>
+
+  <section class="card" aria-labelledby="cal-h">
+    <h2 id="cal-h"><span class="cal-head"><button class="btn small" type="button" id="cal-prev" aria-label="Previous month">‹</button><span id="cal-title"></span><button class="btn small" type="button" id="cal-next" aria-label="Next month">›</button></span><span class="hint">Tap a day to see its trades</span></h2>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="card" aria-labelledby="list-h">
+    <h2 id="list-h">Trades <span class="hint" id="list-hint"></span></h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Date</th><th>#</th><th>Ticker</th><th>Type</th><th class="num">P&amp;L</th><th>Stop</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="empty" id="empty">No trades in this range yet. Log your first one above.</p>
+  </section>
+
+  <footer>
+    <p>Education only, not financial advice. Trading involves risk and results vary.</p>
+    <p>Your trades are saved on this device only. Use <b>Backup</b> to save a copy or move to another device.</p>
+    <p>© Dotcom Trading Club · <a href="/links">More from Gabrielle</a> · <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a></p>
+  </footer>
+</div>
+
+<!-- Settings -->
+<dialog id="settings">
+  <form method="dialog" id="settings-form">
+    <h3>My rules</h3>
+    <div class="form">
+      <div class="f"><label for="o-bal">Starting balance ($)</label><input id="o-bal" type="number" min="0" step="any" inputmode="decimal" placeholder="2000"></div>
+      <div class="f"><label for="o-start">My start date</label><input id="o-start" type="date"></div>
+      <div class="f"><label for="o-maxtrades">Max trades per day</label><input id="o-maxtrades" type="number" min="1" step="1" value="3"></div>
+      <div class="f"><label for="o-daily">Daily loss limit (%)</label><input id="o-daily" type="number" min="0" step="any" value="10"></div>
+      <div class="f"><label for="o-pertrade">Max loss per trade (%)</label><input id="o-pertrade" type="number" min="0" step="any" value="5"></div>
+      <div class="f"><label for="o-losses">Stop after losses in a row</label><input id="o-losses" type="number" min="1" step="1" value="2"></div>
+    </div>
+    <p class="fine" style="text-align:left">Percent limits use your starting balance plus your P&amp;L before today.</p>
+    <div class="form-actions"><button class="btn primary" value="save" type="submit">Save rules</button><button class="btn ghost" value="cancel" type="submit">Cancel</button></div>
+  </form>
+</dialog>
+
+<!-- Backup -->
+<dialog id="data">
+  <form method="dialog">
+    <h3>Backup &amp; move devices</h3>
+    <p style="font-size:14.5px;line-height:1.5;color:var(--muted);margin-bottom:12px">Your trades live on this device. Download a backup now and then. To move to a new phone or computer, download here and import there.</p>
+    <div class="form-actions">
+      <button class="btn primary" type="button" id="export-csv">Download backup (CSV)</button>
+      <label class="btn" for="import-file" style="cursor:pointer">Import backup</label>
+      <input id="import-file" type="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p class="msg" id="data-msg" aria-live="polite" style="text-align:left"></p>
+    <div class="form-actions"><button class="btn ghost" value="close" type="submit">Close</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ===================== EMAIL GATE ===================== */
+const MEMBER_KEY = 'slj:member';
+const DATA_KEY = 'slj:v1';
+const $ = (id) => document.getElementById(id);
+function track(name, extra){ if (typeof gtag === 'function') gtag('event', name, extra || {}); }
+function isMember(){ try { return !!localStorage.getItem(MEMBER_KEY); } catch(e){ return false; } }
+function unlock(){ $('gate').hidden = true; $('app').hidden = false; render(); }
+
+$('join-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('join-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('join-msg').textContent = 'Please enter a valid email.'; return; }
+  $('join-btn').disabled = true; $('join-msg').textContent = 'Opening your journal…';
+  try {
+    await fetch('/.netlify/functions/brevo-subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, tag:'stop-loss-journal'})});
+  } catch(err) { /* never block the journal on the email signup */ }
+  try { localStorage.setItem(MEMBER_KEY, email); } catch(err) {}
+  track('journal_signup');
+  unlock();
+});
+function alertBox(msg){ const a = $('today-alert'); a.className = 'alert'; a.textContent = msg; a.scrollIntoView({behavior:'smooth', block:'center'}); }
+
+/* ===================== DATA ===================== */
+const DEFAULT = {settings:{balance:'', start:'', maxTrades:3, dailyPct:10, perTradePct:5, lossStreak:2}, trades:[]};
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(DATA_KEY)); if (d && Array.isArray(d.trades)) return {settings:{...DEFAULT.settings, ...d.settings}, trades:d.trades}; } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+let db = load();
+function save(){ try { localStorage.setItem(DATA_KEY, JSON.stringify(db)); } catch(e){ alertBox('Your browser blocked saving. Turn off private browsing to keep your trades.'); } }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ===================== HELPERS ===================== */
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const money = (n, sign) => { const s = Math.abs(n).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : 2}); return (n < 0 ? '-' : (sign && n > 0 ? '+' : '')) + s; };
+const cls = (n) => n > 0 ? 'pos' : n < 0 ? 'neg' : '';
+const parseDate = (s) => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+function sorted(){ return db.trades.slice().sort((a,b) => a.date === b.date ? a.created - b.created : (a.date < b.date ? -1 : 1)); }
+// Number each trade within its day (1st, 2nd, 3rd…)
+function withSeq(list){ const c = {}; return list.map(t => ({...t, seq: (c[t.date] = (c[t.date]||0) + 1)})); }
+
+let range = 'month';
+function inRange(t){
+  if (range === 'all') return true;
+  const d = parseDate(t.date), now = new Date();
+  if (range === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  if (range === '30') return (now - d) / 864e5 <= 30;
+  if (range === 'start') return !db.settings.start || t.date >= db.settings.start;
+  return true;
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  const all = withSeq(sorted());
+  const list = all.filter(inRange);
+  renderToday(all);
+  renderStats(list);
+  renderStreak(list);
+  renderTod(list);
+  renderCal(all);
+  renderRows(list);
+}
+
+function renderToday(all){
+  const s = db.settings, today = todayStr();
+  $('today-date').textContent = new Date().toLocaleDateString(undefined,{weekday:'long', month:'short', day:'numeric'});
+  const todays = all.filter(t => t.date === today);
+  const before = all.filter(t => t.date < today).reduce((a,t) => a + t.pnl, 0);
+  const bal = s.balance !== '' && s.balance != null ? Number(s.balance) : null;
+  const acct = bal != null ? bal + before : null;
+  const pnlToday = todays.reduce((a,t) => a + t.pnl, 0);
+  const maxT = Number(s.maxTrades) || 3;
+  let streak = 0; for (let i = todays.length - 1; i >= 0 && todays[i].pnl < 0; i--) streak++;
+  const maxL = Number(s.lossStreak) || 2;
+
+  $('r-trades').textContent = todays.length + ' / ' + maxT;
+  setBar('r-trades-bar', todays.length / maxT);
+  $('r-streak').textContent = streak + ' / ' + maxL;
+  setBar('r-streak-bar', streak / maxL);
+
+  let dailyLimit = null;
+  if (acct != null && s.dailyPct) dailyLimit = acct * Number(s.dailyPct) / 100;
+  $('r-pnl').textContent = money(pnlToday, true) + (dailyLimit ? ' / -' + money(dailyLimit) : '');
+  setBar('r-pnl-bar', dailyLimit && pnlToday < 0 ? -pnlToday / dailyLimit : 0);
+
+  if (acct != null) {
+    $('r-bal').textContent = money(acct + pnlToday);
+    const perTrade = s.perTradePct ? acct * Number(s.perTradePct) / 100 : null;
+    $('r-bal-s').textContent = perTrade ? 'Max loss per trade: ' + money(perTrade) : '';
+  } else { $('r-bal').textContent = '—'; $('r-bal-s').textContent = 'Add your balance in My rules'; }
+
+  const a = $('today-alert'); a.className = 'alert'; a.textContent = '';
+  const hitTrades = todays.length >= maxT, hitStreak = streak >= maxL, hitDaily = dailyLimit && -pnlToday >= dailyLimit;
+  if (hitTrades || hitStreak || hitDaily) {
+    a.className = 'alert stop';
+    a.textContent = '🛑 ' + (hitDaily ? 'Daily loss limit reached.' : hitStreak ? maxL + ' losses in a row.' : 'Max trades for today.') + ' That\'s your rule: you\'re done for the day. Close the app and protect tomorrow.';
+  } else if (todays.length === maxT - 1) {
+    a.textContent = 'One trade left today. Make it your best setup, with your stop in before you enter.';
+  }
+}
+function setBar(id, frac){ const el = $(id); const f = Math.max(0, Math.min(1, frac || 0)); el.style.width = (f*100) + '%'; el.classList.toggle('over', frac >= 1); }
+
+function renderStats(list){
+  const net = list.reduce((a,t) => a + t.pnl, 0);
+  const wins = list.filter(t => t.pnl > 0), losses = list.filter(t => t.pnl < 0);
+  $('s-net').textContent = money(net, true); $('s-net').className = 'v ' + cls(net);
+  $('s-net-s').textContent = list.length + ' trade' + (list.length === 1 ? '' : 's');
+  const decided = wins.length + losses.length;
+  $('s-win').textContent = decided ? Math.round(wins.length / decided * 100) + '%' : '—';
+  $('s-win-s').textContent = wins.length + 'W · ' + losses.length + 'L';
+  const aw = wins.length ? wins.reduce((a,t) => a + t.pnl, 0) / wins.length : 0;
+  const al = losses.length ? losses.reduce((a,t) => a + t.pnl, 0) / losses.length : 0;
+  $('s-avg').innerHTML = '';
+  if (wins.length || losses.length) {
+    const w = document.createElement('span'); w.className = 'pos'; w.textContent = money(aw, true);
+    const l = document.createElement('span'); l.className = 'neg'; l.textContent = money(al);
+    $('s-avg').append(w, document.createTextNode(' / '), l);
+    $('s-avg').style.fontSize = '18px';
+    $('s-avg-s').textContent = al ? 'Reward : risk ' + (aw / Math.abs(al)).toFixed(2) : '';
+  } else { $('s-avg').textContent = '—'; $('s-avg-s').textContent = ''; }
+  const marked = list.filter(t => t.stop === 'yes' || t.stop === 'no');
+  const yes = marked.filter(t => t.stop === 'yes').length;
+  $('s-stop').textContent = marked.length ? Math.round(yes / marked.length * 100) + '%' : '—';
+  $('s-stop').className = 'v ' + (marked.length ? (yes / marked.length >= .8 ? 'pos' : yes / marked.length < .5 ? 'neg' : '') : '');
+  $('s-stop-s').textContent = yes + ' of ' + marked.length + ' trades';
+}
+
+function renderStreak(list){
+  const dots = $('dots'); dots.textContent = '';
+  const marked = list.filter(t => t.stop === 'yes' || t.stop === 'no');
+  marked.slice(-60).forEach(t => {
+    const d = document.createElement('span');
+    d.className = 'dot ' + (t.stop === 'yes' ? 'y' : 'n');
+    d.title = t.date + ' · ' + t.sym + ' · ' + money(t.pnl, true) + ' · stop ' + (t.stop === 'yes' ? 'on time' : 'late/none');
+    dots.appendChild(d);
+  });
+  let cur = 0; for (let i = marked.length - 1; i >= 0 && marked[i].stop === 'yes'; i--) cur++;
+  let best = 0, run = 0; marked.forEach(t => { run = t.stop === 'yes' ? run + 1 : 0; best = Math.max(best, run); });
+  $('streak-hint').textContent = marked.length ? 'Current: ' + cur + ' · Best: ' + best : 'Mark your stop on each trade to build your streak';
+}
+
+function renderTod(list){
+  const box = $('tod'); box.textContent = '';
+  const groups = [1,2,3,4].map(n => list.filter(t => n < 4 ? t.seq === n : t.seq >= 4));
+  const labels = ['1st trade','2nd trade','3rd trade','4th+ trades'];
+  groups.forEach((g, i) => {
+    const sum = g.reduce((a,t) => a + t.pnl, 0);
+    const late = g.filter(t => t.stop === 'no').length;
+    const d = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = labels[i];
+    const s = document.createElement('strong'); s.className = cls(sum); s.textContent = g.length ? money(sum, true) : '—';
+    const sm = document.createElement('small'); sm.textContent = g.length + ' trade' + (g.length === 1 ? '' : 's') + (late ? ' · ' + late + ' late stop' + (late === 1 ? '' : 's') : '');
+    d.append(b, s, sm); box.appendChild(d);
+  });
+  const sums = groups.map(g => g.reduce((a,t) => a + t.pnl, 0));
+  const worst = sums.indexOf(Math.min(...sums));
+  $('tod-insight').textContent = list.length >= 5 && sums[worst] < 0
+    ? 'Your ' + labels[worst].replace(' trades','').replace(' trade','') + ' trade of the day is where you lose the most in this range (' + money(sums[worst]) + '). Worth a rule?'
+    : '';
+}
+
+let calMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+function renderCal(all){
+  const cal = $('cal'); cal.textContent = '';
+  $('cal-title').textContent = calMonth.toLocaleDateString(undefined,{month:'long', year:'numeric'});
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => { const e = document.createElement('div'); e.className = 'dow'; e.textContent = d; cal.appendChild(e); });
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m+1, 0).getDate();
+  const byDay = {}; all.forEach(t => { (byDay[t.date] = byDay[t.date] || []).push(t); });
+  for (let i = 0; i < first; i++) { const e = document.createElement('div'); e.className = 'day out'; cal.appendChild(e); }
+  for (let d = 1; d <= days; d++) {
+    const key = y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const ts = byDay[key] || [];
+    const e = document.createElement('div');
+    e.className = 'day' + (key === todayStr() ? ' today-c' : '');
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = d; e.appendChild(n);
+    if (ts.length) {
+      const sum = ts.reduce((a,t) => a + t.pnl, 0), late = ts.filter(t => t.stop === 'no').length;
+      e.classList.add('has', sum > 0 ? 'win' : sum < 0 ? 'loss' : 'flat');
+      const p = document.createElement('span'); p.className = 'p ' + cls(sum); p.textContent = (sum < 0 ? '-' : sum > 0 ? '+' : '') + '$' + Math.round(Math.abs(sum)).toLocaleString(); e.appendChild(p);
+      const t = document.createElement('span'); t.className = 't'; t.textContent = ts.length + ' trade' + (ts.length === 1 ? '' : 's'); e.appendChild(t);
+      if (late) { const l = document.createElement('span'); l.className = 'late'; l.textContent = late + ' late'; e.appendChild(l); }
+      e.tabIndex = 0; e.setAttribute('role','button'); e.setAttribute('aria-label', key + ', ' + money(sum, true));
+      const go = () => { range = 'all'; setChips(); render(); const row = document.querySelector('[data-date="' + key + '"]'); if (row) row.scrollIntoView({behavior:'smooth', block:'center'}); };
+      e.addEventListener('click', go); e.addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); });
+    }
+    cal.appendChild(e);
+  }
+}
+$('cal-prev').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); render(); };
+$('cal-next').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); render(); };
+
+function renderRows(list){
+  const body = $('rows'); body.textContent = '';
+  $('empty').hidden = list.length > 0;
+  $('list-hint').textContent = list.length ? list.length + ' shown, newest first' : '';
+  list.slice().reverse().forEach(t => {
+    const tr = document.createElement('tr'); tr.dataset.date = t.date;
+    const cell = (txt, c) => { const td = document.createElement('td'); if (c) td.className = c; td.textContent = txt; tr.appendChild(td); return td; };
+    cell(parseDate(t.date).toLocaleDateString(undefined,{month:'short', day:'numeric'})).style.whiteSpace = 'nowrap';
+    cell(String(t.seq));
+    cell(t.sym);
+    cell(t.type + (t.qty ? ' ×' + t.qty : ''));
+    cell(money(t.pnl, true), 'num ' + cls(t.pnl));
+    const st = cell(''); if (t.stop) { const g = document.createElement('span'); g.className = 'tag ' + (t.stop === 'yes' ? 'y' : 'n'); g.textContent = t.stop === 'yes' ? 'On time' : 'Late'; st.appendChild(g); }
+    cell(t.notes || '', 'note');
+    const act = cell('', 'row-actions');
+    const ed = document.createElement('button'); ed.className = 'btn ghost small'; ed.type = 'button'; ed.textContent = 'Edit'; ed.onclick = () => startEdit(t.id);
+    const del = document.createElement('button'); del.className = 'btn ghost small'; del.type = 'button'; del.textContent = 'Delete';
+    del.onclick = () => { if (del.dataset.confirm) { db.trades = db.trades.filter(x => x.id !== t.id); save(); render(); } else { del.dataset.confirm = '1'; del.textContent = 'Tap again'; del.style.color = 'var(--red)'; setTimeout(() => { delete del.dataset.confirm; del.textContent = 'Delete'; del.style.color = ''; }, 3000); } };
+    act.append(ed, del);
+    body.appendChild(tr);
+  });
+}
+
+/* ===================== FORM ===================== */
+let stopVal = '', editing = null;
+document.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => { stopVal = b.dataset.stop; syncStop(); }));
+function syncStop(){ document.querySelectorAll('[data-stop]').forEach(b => b.classList.toggle('on', b.dataset.stop === stopVal)); }
+function resetForm(){
+  $('trade-form').reset(); $('t-date').value = todayStr(); stopVal = ''; syncStop(); editing = null; delete $('t-pnl').dataset.manual;
+  $('form-title').textContent = 'Log a trade'; $('save-btn').textContent = 'Save trade'; $('cancel-edit').hidden = true; $('form-err').textContent = '';
+}
+// Fill P&L from entry/exit when it's blank (options = ×100 per contract)
+function autoPnl(){
+  const q = parseFloat($('t-qty').value), en = parseFloat($('t-entry').value), ex = parseFloat($('t-exit').value);
+  if ([q,en,ex].some(isNaN) || $('t-pnl').dataset.manual) return;
+  const type = $('t-type').value, mult = (type === 'Call' || type === 'Put') ? 100 : 1, dir = type === 'Shares short' ? -1 : 1;
+  $('t-pnl').value = (Math.round((ex - en) * q * mult * dir * 100) / 100).toString();
+}
+['t-qty','t-entry','t-exit','t-type'].forEach(id => $(id).addEventListener('input', autoPnl));
+$('t-pnl').addEventListener('input', () => { $('t-pnl').dataset.manual = $('t-pnl').value ? '1' : ''; });
+
+function startEdit(id){
+  const t = db.trades.find(x => x.id === id); if (!t) return;
+  editing = id;
+  $('t-date').value = t.date; $('t-sym').value = t.sym; $('t-type').value = t.type; $('t-qty').value = t.qty ?? '';
+  $('t-entry').value = t.entry ?? ''; $('t-exit').value = t.exit ?? ''; $('t-pnl').value = t.pnl; $('t-pnl').dataset.manual = '1';
+  $('t-notes').value = t.notes || ''; stopVal = t.stop || ''; syncStop();
+  $('form-title').textContent = 'Edit trade'; $('save-btn').textContent = 'Save changes'; $('cancel-edit').hidden = false;
+  $('trade-form').scrollIntoView({behavior:'smooth', block:'center'});
+}
+$('cancel-edit').onclick = resetForm;
+
+$('trade-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const sym = $('t-sym').value.trim().toUpperCase(), date = $('t-date').value, pnl = parseFloat($('t-pnl').value);
+  if (!date || !sym || isNaN(pnl)) { $('form-err').textContent = 'Add the date, ticker and P&L.'; return; }
+  if (!stopVal) { $('form-err').textContent = 'Was your stop set on time? Tap Yes or No.'; return; }
+  const num = (id) => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+  const rec = {date, sym, type: $('t-type').value, qty: num('t-qty'), entry: num('t-entry'), exit: num('t-exit'), pnl, stop: stopVal, notes: $('t-notes').value.trim()};
+  if (editing) { const i = db.trades.findIndex(x => x.id === editing); if (i >= 0) db.trades[i] = {...db.trades[i], ...rec}; }
+  else { db.trades.push({id: uid(), created: Date.now(), ...rec}); track('journal_trade_logged'); }
+  save(); resetForm(); render();
+});
+
+/* ===================== RANGE ===================== */
+function setChips(){ document.querySelectorAll('#range .chip').forEach(c => c.classList.toggle('on', c.dataset.range === range)); }
+document.querySelectorAll('#range .chip').forEach(c => c.addEventListener('click', () => { range = c.dataset.range; setChips(); render(); }));
+
+/* ===================== SETTINGS ===================== */
+$('open-settings').onclick = () => {
+  const s = db.settings;
+  $('o-bal').value = s.balance ?? ''; $('o-start').value = s.start || ''; $('o-maxtrades').value = s.maxTrades;
+  $('o-daily').value = s.dailyPct; $('o-pertrade').value = s.perTradePct; $('o-losses').value = s.lossStreak;
+  $('settings').showModal();
+};
+$('settings').addEventListener('close', () => {
+  if ($('settings').returnValue !== 'save') return;
+  const n = (id, d) => { const v = parseFloat($(id).value); return isNaN(v) ? d : v; };
+  db.settings = {balance: $('o-bal').value === '' ? '' : n('o-bal',''), start: $('o-start').value, maxTrades: Math.max(1, Math.round(n('o-maxtrades',3))),
+    dailyPct: n('o-daily',10), perTradePct: n('o-pertrade',5), lossStreak: Math.max(1, Math.round(n('o-losses',2)))};
+  save(); render();
+});
+
+/* ===================== BACKUP ===================== */
+const COLS = ['date','sym','type','qty','entry','exit','pnl','stop','notes'];
+function csvCell(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+$('open-data').onclick = () => { $('data-msg').textContent = ''; $('data').showModal(); };
+$('export-csv').onclick = () => {
+  const lines = [COLS.join(',')].concat(sorted().map(t => COLS.map(c => csvCell(t[c])).join(',')));
+  const blob = new Blob([lines.join('\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'stop-loss-journal-' + todayStr() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('data-msg').textContent = 'Backup downloaded (' + db.trades.length + ' trades).';
+};
+function parseCsv(text){
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c !== ''));
+}
+$('import-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rows = parseCsv(await f.text()); const head = (rows.shift() || []).map(h => h.trim());
+  if (!COLS.every(c => head.includes(c))) { $('data-msg').textContent = 'That file isn\'t a Stop Loss Journal backup.'; return; }
+  const seen = new Set(db.trades.map(t => [t.date,t.sym,t.pnl,t.notes].join('|')));
+  let added = 0;
+  rows.forEach((r, i) => {
+    const o = {}; head.forEach((h, j) => o[h] = r[j]);
+    const n = (v) => v === '' || v == null ? null : parseFloat(v);
+    const pnl = parseFloat(o.pnl); if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || '') || isNaN(pnl)) return;
+    const t = {id: uid(), created: Date.now() + i, date: o.date, sym: (o.sym||'').toUpperCase().slice(0,12), type: o.type || 'Call', qty: n(o.qty), entry: n(o.entry), exit: n(o.exit), pnl, stop: o.stop === 'yes' || o.stop === 'no' ? o.stop : '', notes: (o.notes||'').slice(0,600)};
+    const key = [t.date,t.sym,t.pnl,t.notes].join('|'); if (seen.has(key)) return; seen.add(key);
+    db.trades.push(t); added++;
+  });
+  save(); render(); e.target.value = '';
+  $('data-msg').textContent = 'Imported ' + added + ' trade' + (added === 1 ? '' : 's') + '.';
+});
+
+/* ===================== START ===================== */
+resetForm();
+if (isMember()) unlock(); else { $('gate').hidden = false; }
+</script>
+</body>
+</html>
