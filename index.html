@@ -676,7 +676,7 @@ h3{font-family:var(--dc-body);font-weight:800}
   <div class="win95-window" id="section-offer-hero">
     <div class="win-titlebar"><div class="win-title-left"><div class="win-icon"></div> Gabrielle's 1:1</div><div class="win-controls"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">✕</span></div></div>
     <div class="win-body oh">
-      <button data-keep-label class="oh-img" type="button" onclick="openZoomRegistration('offer_hero_image')" aria-label="Register for the free Zoom workshop to get your $50-off Chart Session link">
+      <button data-keep-label class="oh-img" type="button" onclick="openZoomRegistration('offer_hero_image')" aria-label="Register for the free Zoom workshop to get your $50-off Private Live Trading link">
         <img src="chart-session-offer.jpg" width="1672" height="941" alt="Gabrielle of Dotcom Trading Club in front of a trading chart: 1 Hour. 1:1. On Your Charts." loading="eager">
       </button>
       <div class="oh-bar">
@@ -689,7 +689,7 @@ h3{font-family:var(--dc-body);font-weight:800}
           <button class="oh-alt" type="button" onclick="bookChartWithMe()">Or book now at $150</button>
         </div>
       </div>
-      <p class="oh-fine">Register for the free Jan 9 workshop and you’ll get your special $50-off link for a 1:1 Chart Session. Results vary and are never guaranteed. Most traders lose money. Educational only, not financial advice.</p>
+      <p class="oh-fine">Register for the free Jan 9 workshop and you’ll get your special $50-off link for a Private Live Trading session. Results vary and are never guaranteed. Most traders lose money. Educational only, not financial advice.</p>
     </div>
   </div>
 
@@ -1381,7 +1381,7 @@ const CHART_WITH_ME_CHECKOUT_URL='https://buy.stripe.com/5kQ28rfwT0ihgij5yx2B205
 function bookChartWithMe(){
   if(typeof gtag==='function') gtag('event','chart_with_me_click');
   if(CHART_WITH_ME_CHECKOUT_URL){ const w=window.open(CHART_WITH_ME_CHECKOUT_URL,'_blank','noopener'); if(!w) window.location.href=CHART_WITH_ME_CHECKOUT_URL; return; }
-  window.location.href='mailto:info@dotcomtrading.tech?subject='+encodeURIComponent('Chart With Me: 1:1 Charting')+'&body='+encodeURIComponent('Hi Gabrielle! I want to book a Chart With Me session.\n\nTickers I want to chart:\nPlatform I use:\nBest days/times for me:');
+  window.location.href='mailto:info@dotcomtrading.tech?subject='+encodeURIComponent('Private Live Trading: 1:1 session')+'&body='+encodeURIComponent('Hi Gabrielle! I want to book a Private Live Trading session.\n\nTickers I want to chart:\nPlatform I use:\nBest days/times for me:');
 }
 
 // Countdown to the Jan 9 workshop (10 AM CT = 16:00 UTC)
@@ -1435,7 +1435,7 @@ async function submitWorkshopSignup(event){
 
     localStorage.setItem(WORKSHOP_SIGNUP_KEY,'1');
     document.getElementById('workshop-signup-form').style.display='none';
-    if(POPUP_MODE==='replay') status.innerHTML='You’re in! <a href="https://youtu.be/t83eVwfoHHg" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:12px;background:#f61c68;color:#fff;border-radius:8px;text-align:center;font-weight:800;text-decoration:none">▶ Watch the replay now</a>I’m also emailing you the link. Want help applying it? <a href="#" onclick="closeWorkshopPopup();bookChartWithMe();return false;" style="color:#0b5f43;font-weight:800;text-decoration:underline">Chart With Me</a> is a 60-minute 1:1 on your own charts.';
+    if(POPUP_MODE==='replay') status.innerHTML='You’re in! <a href="https://youtu.be/t83eVwfoHHg" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:12px;background:#f61c68;color:#fff;border-radius:8px;text-align:center;font-weight:800;text-decoration:none">▶ Watch the replay now</a>I’m also emailing you the link. Want help applying it? <a href="#" onclick="closeWorkshopPopup();bookChartWithMe();return false;" style="color:#0b5f43;font-weight:800;text-decoration:underline">Private Live Trading</a> is a 60-minute 1:1 on your own charts.';
     else if(WORKSHOP_HAS_ROLLED_OVER){
       status.innerHTML='Almost done! <a href="'+NEXT_WORKSHOP_ZOOM_URL+'" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:13px;background:#f61c68;color:#fff;border-radius:8px;text-align:center;font-weight:800;text-decoration:none">Last step: grab your Zoom seat →</a>Tap the button to get your personal Zoom join link for Saturday, January 9 at 10 AM CT.';
       if(typeof gtag==='function') gtag('event','workshop_zoom_click',{workshop:'january-9',source:'popup_auto'});
