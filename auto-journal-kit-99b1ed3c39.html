@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Auto Journal Kit · Dotcom Trading Club</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGSJG1DVXZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RGSJG1DVXZ');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#df2179;--hot:#f61c68;--navy:#0b1c50;--ink:#172033;--muted:#5a6378;--line:#e4e8f2;--green:#0f8a4b}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.55;
+  background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(160deg,#d9ecff 0%,#f9d7e6 55%,#cfe8f7 100%);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+.card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 6px 22px rgba(11,28,80,.1);margin-bottom:16px}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe36b;color:var(--navy);padding:4px 10px;border-radius:999px}
+h1{font-family:'Unbounded',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin:10px 0 10px}
+h1 span{color:var(--pink)}
+h2{font-family:'Unbounded',sans-serif;font-size:17px;color:var(--navy);margin-bottom:10px}
+p{margin-bottom:10px}
+.lead{font-size:17px;color:var(--muted)}
+.cta{display:block;width:100%;text-align:center;padding:16px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #a10f47;border:0;cursor:pointer}
+.cta.navy{background:var(--navy);box-shadow:0 4px 0 #050d28}
+.price{text-align:center;font-weight:800;color:var(--navy);margin:12px 0 4px;font-size:16px}
+.small{font-size:13px;color:var(--muted);text-align:center}
+ul.check{list-style:none;margin:6px 0 4px}
+ul.check li{padding:6px 0 6px 28px;position:relative;font-weight:600}
+ul.check li::before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:800}
+ol.steps{counter-reset:s;list-style:none}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 42px;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.safe{border:2px solid var(--pink);background:#fff7fb}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:800;color:var(--navy);cursor:pointer}
+details p{margin-top:6px;color:var(--ink)}
+code{background:#f1f3f8;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-all}
+textarea{width:100%;min-height:220px;border:2px solid var(--line);border-radius:12px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#f8f9fc;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row .cta{flex:1;min-width:200px}
+.copied{font-weight:800;color:var(--green);text-align:center;margin-top:8px;min-height:1em}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card">
+    <span class="badge">You're in 🎉</span>
+    <h1>Your <span>Auto Journal</span> Kit</h1>
+    <p class="lead">Thank you! Bookmark this page so you can come back to it. Setup takes about 10 minutes on a computer.</p>
+    <a class="cta" href="/auto-journal-kit-guide-99b1ed3c39.pdf" download="Auto Journal Kit - Setup Guide.pdf" data-track="kit_guide_download">⬇ Download the setup guide (PDF)</a>
+  </section>
+
+  <section class="card">
+    <h2>Part 1 · Connect Robinhood to Claude</h2>
+    <ol class="steps">
+      <li>On your computer, go to <b>claude.ai</b> and sign in.</li>
+      <li>Click your name (bottom left) → <b>Settings</b> → <b>Connectors</b>.</li>
+      <li>Click <b>Add custom connector</b>. Name: <b>Robinhood</b>. URL:<br><code>https://agent.robinhood.com/mcp/trading</code><br>Then click <b>Add</b>.</li>
+      <li>Click <b>Connect</b>. Log in on <b>Robinhood's page</b> (never in the chat) and approve in your Robinhood app.</li>
+      <li>Robinhood walks you through opening an <b>Agentic account</b>. It's required to connect. <b>You don't need to put money in it.</b></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Part 2 · Build your journal</h2>
+    <ol class="steps">
+      <li>Start a <b>new chat</b>. Tap <b>+</b> → <b>Connectors</b> → make sure <b>Robinhood</b> is on.</li>
+      <li>Tap <b>Copy the prompt</b> below, paste it into the chat and press Enter.</li>
+      <li>Answer Claude's 3 questions (or say "use the defaults").</li>
+      <li>Click <b>Allow</b> for anything that <b>reads</b>. Click <b>Deny</b> for anything about <b>orders</b>.</li>
+      <li>Your journal opens. Tap Yes / No for "Stop set on time?" 🎉</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>The prompt</h2>
+    <textarea id="prompt" readonly>You are my trade journal assistant. Build me &quot;The Stop Loss Journal&quot;: a trade journal that fills itself in from my Robinhood account, so I never type my trades.
+
+SAFETY RULES (follow these every time, no exceptions)
+- Use the Robinhood connector ONLY to read. Never place, review, change or cancel any order, in any account, even if I ask you to in this chat.
+- Never give me buy or sell signals, price targets or predictions about where the market is going. Stick to my own trade history, my rules and my habits.
+- If anything you&#x27;d need to do isn&#x27;t read-only, stop and tell me instead.
+
+STEP 1: ASK ME THESE QUESTIONS FIRST (all in one message, then wait for my answers)
+1. Which date should my journal start from? (Example: the day I started using stop losses)
+2. What was my account balance on that date?
+3. My daily rules:
+   - Max trades per day (default 3)
+   - Daily loss limit as a % of my account (default 10%)
+   - Max loss per trade as a % of my account (default 5%)
+   - Stop for the day after how many losses in a row (default 2)
+
+STEP 2: FIND MY TRADES
+- Look up my Robinhood accounts. If I have more than one, ask which one to use (most people want their main individual investing account, not the Agentic account).
+- Read my closed trades with their realized profit and loss (stocks and options), going back to my start date. Robinhood only offers preset windows (week, month, 3 months, year to date, year, all), so pick the shortest one that covers my start date and leave out anything before it.
+- Group trades by day using my local time zone, and number them in the order they closed (1st, 2nd, 3rd trade of the day).
+
+STEP 3: BUILD THE JOURNAL as an artifact (an interactive page) with these sections, in this order:
+1. TODAY: trades taken today vs my max, today&#x27;s P&amp;L vs my daily loss limit in dollars, losses in a row vs my limit, and my account balance. If I&#x27;ve hit any limit, show a clear red banner: &quot;That&#x27;s your rule: you&#x27;re done for the day.&quot;
+2. LOG CHECK: for every trade, a &quot;Stop set on time?&quot; Yes / No toggle that I tap. Save my answers so they&#x27;re still there the next time I open the journal.
+3. MY NUMBERS for the range I pick (This month / Last 30 days / Since my start date): net P&amp;L, win rate, average win vs average loss, and % of trades with my stop set on time.
+4. STOP STREAK: a row of dots, green for stop on time and red for late or no stop, with my current streak and my best streak.
+5. WHICH TRADE OF THE DAY COSTS ME: total P&amp;L for my 1st, 2nd, 3rd and 4th+ trade of each day, plus how many late stops in each. Point out the worst one in one plain sentence.
+6. CALENDAR: a month view with each day&#x27;s P&amp;L, green for up days and red for down days, and how many late stops that day.
+7. TRADE LIST: every closed trade, newest first, with date, ticker, P&amp;L, my stop answer, and a short notes box I can type in.
+
+DESIGN
+- Clean and easy to read on a phone. Big numbers, plenty of space.
+- Pink (#df2179), navy (#0b1c50) and white.
+- Add a small line at the bottom: &quot;Education only, not financial advice. Trading involves risk.&quot;
+
+KEEPING IT UP TO DATE
+- If you can, make the journal pull my latest trades from Robinhood every time I open it, so I never have to ask.
+- If that&#x27;s not possible in this app, tell me in one sentence, and update the journal whenever I say &quot;Update my journal&quot;.
+
+When it&#x27;s done, tell me in 3 short lines: what&#x27;s in it, how to open it again, and how to keep it updated.
+</textarea>
+    <button class="cta" type="button" data-copy="prompt" style="margin-top:10px">Copy the prompt</button>
+    <p class="copied" id="copied-prompt" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Bonus: daily &amp; weekly prompts</h2>
+    <textarea id="daily" readonly style="min-height:180px">DAILY AND WEEKLY PROMPTS (copy and paste into the same chat as your journal)
+
+Before the market opens:
+&quot;Morning check. Show me yesterday&#x27;s trades, whether I followed my rules, my current stop streak, and remind me of today&#x27;s limits in dollars. No predictions, just my numbers.&quot;
+
+After you trade:
+&quot;Update my journal. Then ask me &#x27;Stop set on time?&#x27; for each new trade so I can answer Yes or No.&quot;
+
+Weekly review (Friday or Saturday):
+&quot;Weekly review. Using only my own trades this week: my net P&amp;L, win rate, stops on time, which trade of the day cost me most, and the one habit to focus on next week. Keep it to 5 lines.&quot;
+
+When you break a rule:
+&quot;I broke a rule today. Show me the trades where it happened and what my week would look like if I&#x27;d stopped at my limit. Be kind but honest.&quot;
+</textarea>
+    <button class="cta navy" type="button" data-copy="daily" style="margin-top:10px">Copy the bonus prompts</button>
+    <p class="copied" id="copied-daily" aria-live="polite"></p>
+  </section>
+
+  <section class="card safe">
+    <h2>🔒 Stay safe</h2>
+    <p>Keep your Agentic account empty. Deny anything that mentions orders. Disconnect anytime in Claude → Settings → Connectors.</p>
+    <p>Stuck? Email <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a> with a screenshot.</p>
+  </section>
+
+  <section class="card">
+    <h2>Want help setting it up live?</h2>
+    <p>Book Private Live Trading and we'll set up your journal together, then go over your VWAP and stop loss plan on your own charts.</p>
+    <a class="cta navy" href="/links" data-track="kit_to_private">See Private Live Trading →</a>
+  </section>
+
+  <footer>
+    <p>Education only, not financial advice. Trading involves risk and results vary. Dotcom Trading Club isn't affiliated with Robinhood or Anthropic. You're responsible for any account you connect and anything you approve.</p>
+    <p>© Dotcom Trading Club · <a href="/links">More from Gabrielle</a> · <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a></p>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var id = btn.dataset.copy, ta = document.getElementById(id), msg = document.getElementById('copied-' + id);
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch (e) { ta.select(); try { document.execCommand('copy'); } catch (e2) {} }
+    msg.textContent = 'Copied! Now paste it into Claude.';
+    if (typeof gtag === 'function') gtag('event', 'kit_copy_' + id);
+    setTimeout(function(){ msg.textContent = ''; }, 4000);
+  });
+});
+</script>
+</body>
+</html>
