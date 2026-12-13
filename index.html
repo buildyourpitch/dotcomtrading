@@ -600,6 +600,15 @@ h3{font-family:var(--dc-body);font-weight:800}
 @media (prefers-reduced-motion:reduce){.glossy-btn,.workshop-submit,.wk-cta,.oh-cta{transition:none}}
 </style>
 
+<style id="stop-loss-journal-section">
+.sj{background:linear-gradient(135deg,#fff 0%,#fff2f8 55%,#eaf4ff 100%)!important;text-align:center;padding:22px 18px!important}
+.sj-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:#ffe36b;color:#0b1c50;padding:4px 10px;border-radius:999px}
+.sj-title{font-family:'Unbounded',sans-serif;font-size:clamp(22px,4.5vw,30px);color:#0b1c50;margin:10px 0 8px;line-height:1.15}
+.sj-lead{max-width:520px;margin:0 auto 14px;font-size:15px;line-height:1.6;color:#26324a}
+a.sj-cta{display:block;max-width:430px;margin:0 auto;text-decoration:none;text-align:center}
+.sj-kit{margin:12px auto 0;max-width:460px;font-size:13.5px;line-height:1.5;color:#5a6378}
+.sj-kit a{color:#b41662;font-weight:800}
+</style>
 </head>
 <body
   data-current-workshop-date="October 3"
@@ -710,6 +719,18 @@ h3{font-family:var(--dc-body);font-weight:800}
         <li><b>03</b> Set alerts and wait, so you only trade when price comes to you</li>
         <li><b>04</b> Calls and puts in plain English, plus live Q&amp;A</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- ============ FREE TOOL: STOP LOSS JOURNAL ============ -->
+  <div class="win95-window" id="section-journal">
+    <div class="win-titlebar"><div class="win-title-left"><div class="win-icon"></div> Free Tool</div><div class="win-controls"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">✕</span></div></div>
+    <div class="win-body sj">
+      <div class="sj-badge">FREE TOOL</div>
+      <h2 class="sj-title">The Stop Loss Journal</h2>
+      <p class="sj-lead">A trade journal built around one habit: setting your stop on time. Log a trade in under a minute, then see your stop streak, your daily limits and which trade of the day costs you the most.</p>
+      <a class="workshop-submit sj-cta" href="/journal" onclick="if(typeof gtag==='function') gtag('event','journal_click',{source:'main_page'})">Get the journal free →</a>
+      <p class="sj-kit">Hate typing trades? <a href="/auto-journal" onclick="if(typeof gtag==='function') gtag('event','kit_click',{source:'main_page'})">Get the Auto Journal Kit ($27)</a> and your journal fills itself in from Robinhood.</p>
     </div>
   </div>
 
