@@ -24,6 +24,11 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: JSON.stringify({ error: 'Server not configured' }) };
   }
 
+  // Extra Brevo lists by signup source (contacts also join the main list)
+  const EXTRA_LISTS = {
+    'stop-loss-journal': [16]   // "Stop loss journal" list
+  };
+
   try {
     const response = await fetch('https://api.brevo.com/v3/contacts', {
       method: 'POST',
@@ -33,7 +38,7 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         email,
-        listIds: [parseInt(BREVO_LIST_ID, 10)],
+        listIds: [parseInt(BREVO_LIST_ID, 10), ...(EXTRA_LISTS[tag] || [])],
         attributes: { SOURCE_TAG: tag },
         updateEnabled: true
       })
