@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Auto Journal Kit · Dotcom Trading Club</title>
-<meta name="description" content="A trade journal that fills itself in from your Robinhood account. Set up in 10 minutes with Claude. One-time $27.">
-<meta property="og:title" content="The Auto Journal Kit">
-<meta property="og:description" content="Never type a trade again. Your journal fills itself in from Robinhood. One-time $27.">
+<meta name="description" content="The AI trade journal made for Robinhood. Never log a trade again. Your journal fills itself in, tracks your max loss limits and your gains. One-time $27.">
+<meta property="og:title" content="The Auto Journal Kit · Never log a trade again">
+<meta property="og:description" content="AI trade journal made for Robinhood. Fills itself in, tracks your max loss limits and your gains. One-time $27.">
 <meta property="og:image" content="https://dotcomtrading.netlify.app/october-3-replay-thumbnail.jpg">
 <meta name="theme-color" content="#0b1c50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,79 +17,147 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--pink:#df2179;--hot:#f61c68;--navy:#0b1c50;--ink:#172033;--muted:#5a6378;--line:#e4e8f2;--green:#0f8a4b}
+html{-webkit-text-size-adjust:100%}
 body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.55;
   background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(160deg,#d9ecff 0%,#f9d7e6 55%,#cfe8f7 100%);min-height:100vh}
-.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 96px}
 .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 6px 22px rgba(11,28,80,.1);margin-bottom:16px}
 .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe36b;color:var(--navy);padding:4px 10px;border-radius:999px}
-h1{font-family:'Unbounded',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin:10px 0 10px}
+h1{font-family:'Unbounded',sans-serif;font-size:30px;line-height:1.15;color:var(--navy);margin:12px 0 10px}
 h1 span{color:var(--pink)}
-h2{font-family:'Unbounded',sans-serif;font-size:17px;color:var(--navy);margin-bottom:10px}
+h2{font-family:'Unbounded',sans-serif;font-size:18px;line-height:1.25;color:var(--navy);margin-bottom:12px}
 p{margin-bottom:10px}
 .lead{font-size:17px;color:var(--muted)}
-.cta{display:block;width:100%;text-align:center;padding:16px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #a10f47;border:0;cursor:pointer}
-.cta.navy{background:var(--navy);box-shadow:0 4px 0 #050d28}
-.price{text-align:center;font-weight:800;color:var(--navy);margin:12px 0 4px;font-size:16px}
+.cta{display:block;width:100%;text-align:center;padding:16px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #a10f47;border:0;cursor:pointer;margin-top:6px}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a10f47}
+.price{text-align:center;font-weight:800;color:var(--navy);margin:12px 0 2px;font-size:16px}
 .small{font-size:13px;color:var(--muted);text-align:center}
-ul.check{list-style:none;margin:6px 0 4px}
-ul.check li{padding:6px 0 6px 28px;position:relative;font-weight:600}
-ul.check li::before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:800}
+
+/* hero: same gradient as the featured card on /links */
+.hero{color:#fff;background:linear-gradient(135deg,#0b1c50 0%,#174c9c 60%,#df2179 135%);box-shadow:0 10px 30px rgba(11,28,80,.3)}
+.hero h1{color:#fff}
+.hero h1 span{color:#ffe36b}
+.hero .lead{color:#e6ecff}
+.hero .price{color:#fff}
+.hero .small{color:#cdd6f5}
+
+/* features */
+.feats{display:grid;gap:12px}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0;padding-bottom:0}
+.feat .ico{flex:0 0 42px;height:42px;border-radius:12px;background:#fdf0f5;display:flex;align-items:center;justify-content:center;font-size:20px}
+.feat b{display:block;color:var(--navy);font-size:16px}
+.feat span{color:var(--muted);font-size:15px}
+
+/* free vs kit */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{border:2px solid var(--line);border-radius:14px;padding:14px}
+.col.kit{border-color:var(--pink);background:#fff7fb}
+.col h3{font-size:15px;color:var(--navy);margin-bottom:8px}
+.col ul{list-style:none;font-size:14px;font-weight:600}
+.col li{padding:4px 0 4px 22px;position:relative}
+.col li::before{position:absolute;left:2px;font-weight:800}
+.col li.y::before{content:'✓';color:var(--green)}
+.col li.n{color:#98a0b3}
+.col li.n::before{content:'✕';color:#c3c8d4}
+
 ol.steps{counter-reset:s;list-style:none}
 ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 42px;border-bottom:1px solid var(--line)}
 ol.steps li:last-child{border-bottom:0}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+ul.check{list-style:none}
+ul.check li{padding:6px 0 6px 28px;position:relative;font-weight:600}
+ul.check li::before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:800}
 .safe{border:2px solid var(--pink);background:#fff7fb}
 details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:0}
 summary{font-weight:800;color:var(--navy);cursor:pointer}
-details p{margin-top:6px;color:var(--ink)}
-code{background:#f1f3f8;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-all}
-textarea{width:100%;min-height:220px;border:2px solid var(--line);border-radius:12px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#f8f9fc;resize:vertical}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.row .cta{flex:1;min-width:200px}
-.copied{font-weight:800;color:var(--green);text-align:center;margin-top:8px;min-height:1em}
+details p{margin-top:6px}
+a{color:var(--pink)}
 footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
 footer a{color:var(--muted)}
+
+/* sticky buy bar on phones */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,28,80,.1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .2s}
+.bar.show{transform:none}
+.bar div{flex:1;font-size:13px;color:var(--muted);line-height:1.3}
+.bar b{display:block;color:var(--navy);font-size:15px}
+.bar .cta{width:auto;margin:0;padding:12px 18px;font-size:16px}
+@media(min-width:700px){.bar{display:none}}
+@media(max-width:420px){h1{font-size:26px}.vs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <section class="card">
-    <span class="badge">New · One-time $27</span>
-    <h1>Never type a trade <span>again.</span></h1>
-    <p class="lead">The Auto Journal Kit sets up a trade journal that fills itself in from your Robinhood account, using Claude. Every trade, your stop streak and your daily limits, without lifting a finger.</p>
-    <a class="cta" id="buy" href="#" data-track="kit_buy">Get the kit for $27 →</a>
+  <!-- HERO -->
+  <section class="card hero">
+    <span class="badge">AI Journal · Made for Robinhood</span>
+    <h1>Never log a trade <span>again.</span></h1>
+    <p class="lead">The Auto Journal Kit sets up an AI trade journal that fills itself in from your Robinhood account. Your trades, your max loss limits and your gains, without typing a thing.</p>
+    <a class="cta" data-buy data-track="kit_buy_top" href="https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209">Get the AI Journal for $27 →</a>
     <p class="price">One-time payment. Yours to keep.</p>
-    <p class="small">Instant access to the guide and the prompt right after checkout.</p>
+    <p class="small">Secure checkout with Stripe. Instant access right after.</p>
   </section>
 
+  <!-- FEATURES + BENEFITS -->
   <section class="card">
-    <h2>What your journal shows you</h2>
-    <ul class="check">
-      <li>Every closed trade, pulled in from Robinhood automatically</li>
-      <li>"Stop set on time?" Yes / No on each trade, with your streak</li>
-      <li>Today's limits: trades taken, P&amp;L vs your loss limit, losses in a row</li>
-      <li>Which trade of the day costs you the most</li>
-      <li>A calendar of your green and red days</li>
-      <li>Morning check-ins and a weekly review, in plain English</li>
-    </ul>
+    <h2>What it does for you</h2>
+    <div class="feats">
+      <div class="feat"><div class="ico">⚡</div><div><b>Never log a trade again</b><span>Every trade comes in from Robinhood on its own. No typing, no screenshots.</span></div></div>
+      <div class="feat"><div class="ico">🤖</div><div><b>Always-on AI</b><span>It reviews your trades in plain English, with morning check-ins and a weekly review.</span></div></div>
+      <div class="feat"><div class="ico">🔄</div><div><b>Updates through the trading day</b><span>Your numbers stay current while you trade, not just after the close.</span></div></div>
+      <div class="feat"><div class="ico">🛑</div><div><b>See your max loss limits</b><span>P&amp;L vs. your loss limit, trades taken and losses in a row, so you know when to stop.</span></div></div>
+      <div class="feat"><div class="ico">📈</div><div><b>Track your gains</b><span>A calendar of green and red days, plus week, month and quarter totals.</span></div></div>
+      <div class="feat"><div class="ico">🎯</div><div><b>Made for Robinhood</b><span>Built for the account you already trade in. Stocks and options.</span></div></div>
+    </div>
   </section>
 
+  <!-- FREE VS KIT -->
+  <section class="card">
+    <h2>Free journal or AI journal?</h2>
+    <div class="vs">
+      <div class="col kit">
+        <h3>Auto Journal Kit · $27</h3>
+        <ul>
+          <li class="y">Trades fill in for you</li>
+          <li class="y">AI review</li>
+          <li class="y">Live loss limits</li>
+          <li class="y">Gains tracked for you</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Stop Loss Journal · Free</h3>
+        <ul>
+          <li class="y">Stop streak &amp; limits</li>
+          <li class="y">Works with any broker</li>
+          <li class="n">You type every trade</li>
+          <li class="n">No AI review</li>
+        </ul>
+      </div>
+    </div>
+    <a class="cta" data-buy data-track="kit_buy_compare" href="https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209">Get the AI Journal for $27 →</a>
+    <p class="small" style="margin-top:10px">Not on Robinhood? <a href="/journal">Use the free journal</a>.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
   <section class="card">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><b>Connect Robinhood to Claude.</b> About 5 minutes, following the step-by-step guide.</li>
-      <li><b>Paste the prompt.</b> Answer 3 questions about your start date and your rules.</li>
-      <li><b>Your journal builds itself.</b> Open it anytime, on your computer or phone.</li>
+      <li><b>Check out with Stripe.</b> You get the setup guide and the prompt right away.</li>
+      <li><b>Connect Robinhood to Claude.</b> About 5 minutes, following the guide.</li>
+      <li><b>Paste the prompt.</b> Answer 3 questions about your rules. Your journal builds itself.</li>
     </ol>
   </section>
 
+  <!-- SAFETY -->
   <section class="card safe">
     <h2>🔒 Built to be read-only</h2>
     <p>Robinhood lets Claude read your accounts and only allows trades in a separate "Agentic" account. The journal never needs money there. Keep it empty, and nothing can be traded.</p>
-    <p>The prompt tells Claude to never place, change or cancel orders, and never to give signals or predictions. Your login happens on Robinhood's own page, never in the chat.</p>
+    <p style="margin-bottom:0">The prompt tells Claude to never place, change or cancel orders, and never to give signals or predictions. You log in on Robinhood's own page, never in the chat.</p>
   </section>
 
+  <!-- WHAT YOU NEED -->
   <section class="card">
     <h2>What you need</h2>
     <ul class="check">
@@ -97,35 +165,46 @@ footer a{color:var(--muted)}
       <li>A Robinhood individual investing account</li>
       <li>A computer for the 10-minute setup</li>
     </ul>
-    <p class="small" style="text-align:left;margin-top:8px">Robinhood asks you to open a separate "Agentic" account to connect. It's free, you can leave it empty, and your journal reads your trades from your main account.</p>
   </section>
 
+  <!-- FAQ -->
   <section class="card">
     <h2>Questions</h2>
     <details><summary>Do I need to know how to code?</summary><p>No. You copy and paste one prompt. The guide shows every click.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. It's a one-time $27 payment.</p></details>
     <details><summary>Can it place trades?</summary><p>The journal only reads. Trades on Robinhood's agent connection are limited to a separate Agentic account. Leave it empty, and deny any permission request that mentions orders.</p></details>
     <details><summary>Does Gabrielle see my trades?</summary><p>No. Everything happens in your own Claude account, connected to your own Robinhood. Nothing comes to us.</p></details>
-    <details><summary>I don't use Robinhood.</summary><p>Grab the <a href="/journal">free Stop Loss Journal</a> instead. You log trades yourself, and it takes under a minute each.</p></details>
     <details><summary>Is this financial advice?</summary><p>No. It's a journal for your own habits. No signals, no predictions.</p></details>
   </section>
 
   <section class="card">
-    <a class="cta" href="#" data-buy="1" data-track="kit_buy_bottom">Get the kit for $27 →</a>
-    <p class="small" style="margin-top:10px">Prefer to type your trades? <a href="/journal">Use the free journal</a>.</p>
+    <a class="cta" data-buy data-track="kit_buy_bottom" href="https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209">Get the AI Journal for $27 →</a>
+    <p class="small" style="margin-top:10px">Questions? <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a></p>
   </section>
 
   <footer>
     <p>Education only, not financial advice. Trading involves risk and results vary. Dotcom Trading Club isn't affiliated with Robinhood or Anthropic. You're responsible for any account you connect and anything you approve.</p>
-    <p>© Dotcom Trading Club · <a href="/links">More from Gabrielle</a> · <a href="mailto:info@dotcomtrading.tech">info@dotcomtrading.tech</a></p>
+    <p>© Dotcom Trading Club · <a href="/">Home</a> · <a href="/links">More from Gabrielle</a></p>
   </footer>
 </div>
+
+<div class="bar" id="bar">
+  <div><b>Auto Journal Kit</b>$27 one-time</div>
+  <a class="cta" data-buy data-track="kit_buy_sticky" href="https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209">Get it →</a>
+</div>
+
 <script>
-// Stripe Payment Link for the Auto Journal Kit
+// Stripe Payment Link for the Auto Journal Kit. Tags each sale with where the buyer came from (?utm_source=...)
 const KIT_CHECKOUT_URL = 'https://buy.stripe.com/6oUcN5ckH0ih9TV1ih2B209';
-document.querySelectorAll('#buy,[data-buy]').forEach(function(a){
-  a.href = KIT_CHECKOUT_URL;
-  a.addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event', a.dataset.track || 'kit_buy'); });
+var src = 'direct';
+try { src = (new URLSearchParams(location.search).get('utm_source') || 'direct').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40); } catch(e){}
+document.querySelectorAll('[data-buy]').forEach(function(a){
+  a.href = KIT_CHECKOUT_URL + '?client_reference_id=ajk_' + src;
+  a.addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event', a.dataset.track || 'kit_buy', {source: src}); });
 });
+// Sticky bar shows after the hero scrolls away
+var bar = document.getElementById('bar'), hero = document.querySelector('.hero');
+addEventListener('scroll', function(){ bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }, {passive:true});
 </script>
 </body>
 </html>
