@@ -1,9 +1,9 @@
 // Stripe calls this after every completed checkout (checkout.session.completed).
-// For the Auto Journal Kit it emails the buyer their kit. Other products are ignored.
+// For the AI Trade Journal it emails the buyer their kit. Other products are ignored.
 const Stripe = require('stripe');
 
 const KIT_PAYMENT_LINK = 'plink_1Um2m6GceFGn2FxBfs3w6795';
-const KIT_TEMPLATE_ID = 68; // Brevo template "Auto Journal Kit purchase (sent after payment)"
+const KIT_TEMPLATE_ID = 68; // Brevo template "AI Trade Journal purchase (sent after payment)"
 const KIT_PDF = 'https://dotcomtrading.netlify.app/auto-journal-kit-guide-99b1ed3c39.pdf';
 
 exports.handler = async (event) => {
@@ -43,7 +43,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         templateId: KIT_TEMPLATE_ID,
         to: [{ email }],
-        attachment: [{ url: KIT_PDF, name: 'Auto Journal Kit - Setup Guide.pdf' }]
+        attachment: [{ url: KIT_PDF, name: 'AI Trade Journal - Setup Guide.pdf' }]
       })
     });
     if (!res.ok) throw new Error(`Brevo ${res.status}: ${await res.text()}`);
