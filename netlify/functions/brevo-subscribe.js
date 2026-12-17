@@ -54,7 +54,7 @@ exports.handler = async (event) => {
     const WELCOME_TEMPLATES = {
       'workshop-october-17': 29,        // Oct 17 welcome: Zoom link + prep sheet + 100 AI Money Prompts
       'workshop-october-3-replay': 27,  // Replay link + Oct 17 invite
-      'stop-loss-journal': 67           // Journal link + Auto Journal Kit
+      'stop-loss-journal': 67           // Journal link + AI Trade Journal
     };
     const templateId = WELCOME_TEMPLATES[tag];
     if (templateId) {
