@@ -3,7 +3,7 @@
 const Stripe = require('stripe');
 
 const KIT_PAYMENT_LINK = 'plink_1Um2m6GceFGn2FxBfs3w6795';
-const KIT_TEMPLATE_ID = 0; // Brevo template "Auto Journal Kit purchase" (set once the template is created)
+const KIT_TEMPLATE_ID = 68; // Brevo template "Auto Journal Kit purchase (sent after payment)"
 const KIT_PDF = 'https://dotcomtrading.netlify.app/auto-journal-kit-guide-99b1ed3c39.pdf';
 
 exports.handler = async (event) => {
