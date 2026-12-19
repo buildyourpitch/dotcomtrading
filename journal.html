@@ -69,6 +69,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .f label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
 .f input,.f select,.f textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--pink)}
+/* iPhone date boxes ignore width:100% unless native styling is off */
+.f{min-width:0}
+.f input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:42px;line-height:1.4;text-align:left}
+.f input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f.wide{grid-column:1/-1}
 .yn{display:flex;gap:6px}
 .yn button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-weight:800;cursor:pointer}
