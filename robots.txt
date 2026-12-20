@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dotcomtrading.netlify.app/sitemap.xml
