@@ -706,13 +706,13 @@ a.sj-cta{display:block;max-width:430px;margin:0 auto;text-decoration:none;text-a
   <div class="win95-window" id="section-workshop">
     <div class="win-titlebar"><div class="win-title-left"><div class="win-icon"></div> Live Workshop</div><div class="win-controls"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">✕</span></div></div>
     <div class="win-body wk-hero">
-      <div class="wk-badge">FREE · LIVE ON ZOOM · ROBINHOOD TRADERS</div>
+      <div class="wk-badge">FREE · LIVE ON ZOOM</div>
       <h1 class="wk-title">Where do I put my stop?</h1>
       <p class="wk-when">Stop Losses on Robinhood · Saturday, January 9 · 10 AM CT</p>
       <div class="wk-countdown" id="wk-countdown" data-countdown aria-live="polite"></div>
       <button class="workshop-submit wk-cta" type="button" onclick="openZoomRegistration('workshop_hero')">Save my free seat on Zoom →</button>
       <p class="wk-fine" style="margin:10px auto 18px">Registering on Zoom sends your personal join link straight to your inbox. Educational content only, not financial advice.</p>
-      <p class="wk-lead">This one’s for Robinhood traders, because that’s what I trade on. We’ll pick a stop from the chart, work out what you could lose, and walk through setting it on Robinhood, all before you enter the trade. No signals, no hype.</p>
+      <p class="wk-lead">This one’s for Robinhood traders, because that’s what I trade on. We’ll pick a stop from the chart and work out what you could lose before you buy, then walk through setting it on Robinhood. No signals, no hype.</p>
       <ul class="wk-points">
         <li><b>01</b> Read the bigger chart first, so your stop has a reason</li>
         <li><b>02</b> Find the price that says your idea is wrong. That’s your stop</li>
@@ -1311,7 +1311,7 @@ if(WORKSHOP_HAS_ROLLED_OVER){
   });
   document.getElementById('workshop-popup-title').textContent='Where do I put my stop? Save your seat for January 9';
   document.querySelector('.workshop-popup-bar span').textContent='Save Your Seat';
-  document.querySelector('.workshop-signup-copy').textContent='Free live workshop on Zoom, Saturday, January 9 at 10 AM Central. Made for Robinhood traders. Learn where your stop goes, what you could lose, and how to set it before you enter. Enter your email, then grab your Zoom seat on the next screen.';
+  document.querySelector('.workshop-signup-copy').textContent='Free live workshop on Zoom, Saturday, January 9 at 10 AM Central. Made for Robinhood traders. Learn where your stop goes, what you could lose, and how to set it on Robinhood. Enter your email, then grab your Zoom seat on the next screen.';
   document.querySelector('label[for="workshop-email"]').textContent='Where should I send your workshop reminders?';
   document.getElementById('workshop-submit').textContent='Save my seat';
   document.querySelectorAll('.workshop-signup .workshop-fineprint:not(#workshop-zoom-direct)').forEach(el=>{
